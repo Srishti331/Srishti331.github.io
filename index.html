@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srishti · Product Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, editorial, a PM with a fashion eye — bold but exact.
+   IDEA: a lookbook of tear sheets — each teardown is a page torn from a brand's story.
+   PICTURE: four fanned tear sheets with torn top edges, one per company, on a cobalt field.
+   COLOUR and TYPE: cobalt #1d33e6 field, white paper, hot pink #ff3d7f accent; Instrument Serif titles + Inter Tight.
+   LAYOUT: full-bleed cobalt hero, then a reader for the teardowns, builds grid, career line, contact band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0d24);--ink:light-dark(#12131c,#eef0ff);--soft:light-dark(#5a5d70,#a9adcc);
+--line:light-dark(#e3e4ec,#24284d);--card:light-dark(#f4f5fa,#13163a);
+--cobalt:#1d33e6;--cobaltDeep:light-dark(#1d33e6,#151f8f);--pink:#ff3d7f;--paper:#fffdfa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.2vw,76px)}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0 0 1em}
+.lede{font-size:18px;max-width:62ch}
+.muted{color:var(--soft)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--cobaltDeep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px max(5vw,16px)}
+nav .me{font-family:"Instrument Serif",serif;font-size:24px;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;padding:10px 2px;opacity:.85}
+nav a.l:hover,nav a.l:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.hero{background:var(--cobaltDeep);color:#fff;padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1 em{font-style:italic;color:#fff;text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:4px;text-underline-offset:8px}
+.hero .lede{opacity:.92;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.chip{border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 14px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.p{background:var(--pink);color:#fff}
+.btn.g{border-color:#fff;color:#fff}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.fig{position:relative;min-height:440px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sheet{cursor:pointer;transition:transform .35s ease}
+.sheet:hover,.sheet:focus{transform:translateY(-14px)}
+.sheet:focus{outline:none}
+
+/* teardowns */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.tab{min-height:48px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reader{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;border-top:3px solid var(--ink);padding-top:32px}
+.meta .brand{font-family:"Instrument Serif",serif;font-size:clamp(54px,7vw,88px);line-height:.95}
+.meta .sector{color:var(--pink);font-weight:600;margin:10px 0 18px}
+.meta dl{margin:0;display:grid;gap:12px;font-size:15px}
+.meta dt{color:var(--soft);font-size:13px}
+.meta dd{margin:0;font-weight:500}
+.body h3{margin:34px 0 14px}
+.body h3:first-of-type{margin-top:4px}
+.body .intro{font-size:18px}
+.op{border-left:2px solid var(--line);padding:2px 0 2px 20px;margin:0 0 22px}
+.op h4{font-size:18px;margin:0 0 8px;font-weight:700}
+.op p{margin:0 0 8px}
+.op b{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pink);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.src{font-size:14px;color:var(--soft);margin-top:24px}
+.src a{color:var(--soft)}
+
+/* builds */
+.alt{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:32px}
+.build{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.build h3{font-size:26px}
+.build .k{font-size:13px;font-weight:600;color:var(--pink)}
+.build ul{margin:0;padding-left:18px;font-size:15px}
+.build .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;padding-top:8px;font-weight:600;font-size:15px}
+.build .links a{text-underline-offset:4px;padding:8px 0}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:var(--cobaltDeep);color:#fff;border:0}
+.feature .k{color:#ffc2d6}
+.steps{display:grid;gap:10px;font-size:15px;align-content:start}
+.steps div{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.steps b{display:block}
+
+/* career */
+.career{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);margin-top:12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .co{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.1}
+.tl p{margin:0;font-size:15.5px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.creds span{background:var(--card);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:500}
+
+/* contact */
+.contact{background:var(--pink);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+.contact .btn{background:#fff;color:#12131c}
+.contact .btn.g{background:transparent;color:#fff;border-color:#fff}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft)}
+
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.feature{grid-template-columns:minmax(0,1fr)}.career{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}nav .l.h{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="me" href="#top">Srishti</a>
+  <a class="l" href="#teardowns">Teardowns</a>
+  <a class="l" href="#builds">Builds</a>
+  <a class="l h" href="#career">Career</a>
+  <a class="l" href="#contact">Contact</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>I find the revenue a product <em>already earns</em>, and help it keep more.</h1>
+      <p class="lede">Senior Product Manager with 5+ years across SaaS, fintech, consumer and GenAI. I study products as a real customer, spot the drop-offs and revenue leaks, and pair every idea with a cheap test. Lately I also build: agentic AI pipelines that push the hard parts into deterministic code.</p>
+      <div class="chips"><span class="chip">IIM Bangalore MBA</span><span class="chip">Ex-SDE, Samsung Research</span><span class="chip">Microsoft PPI winner</span><span class="chip">New Delhi · open to relocate</span></div>
+      <div class="cta"><a class="btn p" href="#teardowns">Read the teardowns</a><a class="btn g" href="https://github.com/Srishti331">GitHub</a></div>
+    </div>
+    <div class="fig" aria-label="Four tear sheets, one for each product teardown"><svg id="sheets" viewBox="0 0 560 460" preserveAspectRatio="xMidYMid meet"></svg></div>
+  </div>
+</header>
+
+<section class="band" id="teardowns">
+  <div class="wrap">
+    <h2>Product teardowns</h2>
+    <p class="lede muted" style="margin-top:14px">One-page growth plans I wrote for companies I'd love to work with. Each starts from what I saw as a user, then names the opportunity, a low-cost test and the metric that proves it.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <article class="reader" id="reader" role="tabpanel" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="band alt" id="builds">
+  <div class="wrap">
+    <h2>Things I've built</h2>
+    <p class="lede muted" style="margin-top:14px">Since mid-2025 I've been building independent AI experiments. They share one idea: the LLM routes and reasons, while plain Python does the parsing, the maths and the checks, so the output stays reliable and cheap.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="career">
+  <div class="wrap career">
+    <div>
+      <h2>Where I've worked</h2>
+      <p class="lede muted" style="margin-top:14px">Engineer first, then sales, then product. I've owned PRDs and roadmaps end to end, and led cross-functional teams at Rizzle, Cogoport and Eureka Forbes.</p>
+      <div class="creds"><span>B.Tech CSE, NSIT</span><span>MBA, IIM Bangalore</span><span>Microsoft PPI winner</span><span>PRDs &amp; roadmapping</span><span>API integrations</span><span>Payments</span><span>GTM</span><span>GenAI &amp; agents</span></div>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a product that should be earning more?</h2>
+      <p class="lede" style="margin-top:14px">I'm looking for a product role with a team that cares about its customers. Write to me at saransrishti31@gmail.com.</p>
+    </div>
+    <div class="cta"><a class="btn" href="mailto:saransrishti31@gmail.com">Email me</a><a class="btn g" href="https://linkedin.com/in/srishti299">LinkedIn</a><a class="btn g" href="https://github.com/Srishti331">GitHub</a></div>
+  </div>
+</section>
+<footer>Srishti · Product Manager · New Delhi. Teardowns are my independent analysis from public information and are not affiliated with the companies named.</footer>
+
+<script>
+{
+const L=(h,t)=>`<a href="${h}">${t}</a>`;
+const T=[
+{id:'ganni',brand:'GANNI',sector:'Fashion · Returns & circularity',color:'#ff3d7f',date:'Nov 2026',lens:'Browsing to checkout to returns, as a customer on ganni.com',focus:'Keeping revenue GANNI already wins',
+intro:'I spent time on ganni.com as a customer, from browsing to checkout to returns. These are the places where I think GANNI can keep more of the revenue it already wins, with little new spend. Each idea comes with a cheap test.',
+sections:[
+{h:'Quick wins (0–90 days)',ops:[
+{t:'Make return-to-store the easy choice',p:`Online returns carry a ${L('https://www.ganni.com/en-se/help-and-information/returns.html','€10 contribution')}, while returning to a store is free. With 70+ stores, the return portal should suggest the nearest one first, along with an in-store styling slot. Every return then becomes a store visit. I've built this kind of routing before: at Eureka Forbes, I mapped every pickup pincode to its nearest store and fulfilment centre, all the way back to the source plant, to keep reverse-logistics costs down.`,m:'store-return share, and what those customers buy on the same visit.'},
+{t:'Offer instant store credit instead of waiting for a refund',p:`Refunds can take ${L('https://www.ganni.com/en/help-and-information/returns.html','up to 14 business days')}, or 20 from Australia. Offering instant GANNI credit, with a small bonus, keeps the cash with GANNI and ends the wait.`,m:'credit take-up rate and how much of that credit is spent within 30 days.'}]},
+{h:'Revenue leaks',ops:[
+{t:'Silence after a return is costing repeat buyers',p:`Recent ${L('https://fi.trustpilot.com/review/ganni.com','Trustpilot reviews')} describe refunds still pending after a month, and messages to customer service going unanswered. One loyal customer wrote that she won't buy from the brand again.`,f:'automatic refund-status updates by email or WhatsApp at every step, so customers stop chasing. That brings fewer tickets and more of them back.'},
+{t:'Too many different return rules',p:`In-store purchases can only be returned in store, and Cult Favourites ${L('https://www.ganni.com/en-fi/help-and-information/returns.html','can only be returned online')}. Every "we can't take that here" at the till costs goodwill, and often the next sale.`,f:'one rule: buy anywhere, return anywhere, exchange anywhere.'},
+{t:'No online exchanges yet',p:`ganni.com ${L('https://www.ganni.com/en-de/help-and-information/returns.html',"doesn't offer online exchanges")}; only German stores accept them. That likely reflects how returns are processed today, and fixing it needs reverse-logistics work first, so it's a later step, not a quick win. Until then, every wrong size becomes a refund, and GANNI has to hope she orders again.`,m:'once exchanges are possible, the share of returns that end up as exchanges.'}]},
+{h:'Bigger plays',ops:[
+{t:'One GANNI circle',p:`Today a customer buys new on ganni.com, rents on ${L('https://repeat.ganni.com/refund-policy/','GANNI Repeat')}, and resells through the ${L('https://www.ganni.com/en/ganni-x-vestiaire-collective.html','Vestiaire Collective partnership')}. That's three journeys, and each one starts from scratch. Join them in one account and one wardrobe, so every piece a customer owns, rents or sells lives in one place.`},
+{t:'Trade-in credit at checkout',p:'If it isn\'t offered already, pay resale proceeds as GANNI credit with a bonus, and show "your old GANNI dress could cover part of this" at checkout. Circularity then becomes the reason she buys the next piece.'},
+{t:'Rent, then buy',p:'Let Repeat renters put part of the rental fee toward buying the piece. Rental becomes a fitting room for the full-price purchase, which suits a brand going back to responsible fashion for real people.'},
+{t:'Turn collab drops into a growth engine',p:`Collabs with ${L('https://disneyparksblog.com/products/ganni-disney-unveil-new-daisy-duck-collection/','Disney')}, ${L('https://www.retailgazette.co.uk/blog/2026/09/ganni-hunter-first-weather/','Hunter')} and ${L('https://hypebeast.com/2025/12/ganni-barbour-fall-winter-2025-fourth-collaboration-collection-release-info','Barbour')} bring in new customers, often for a single piece. Add waitlists and early access for GANNI account holders, then follow each collab buyer with main-line pieces that style with what she bought. Each drop then grows the customer base instead of spiking once.`,m:'share of collab buyers who buy from the main line within 90 days.'}]}],
+table:[['Return to store','Portal suggests the nearest store first','Store-return share and same-visit sales up'],['Instant store credit','Offer credit plus a bonus on half of returns','Credit take-up and 30-day redemption'],['Refund updates','Automatic status messages for one month','Fewer refund tickets, better review scores'],['Trade-in at checkout','Show resale value at checkout for past buyers','Higher order value and repeat rate'],['Collab drops','Waitlist plus main-line follow-up for the next drop',"Collab buyers' 90-day repeat rate"],['Online exchanges','Size swaps only, one market','More returns kept as revenue']],
+src:`${L('https://www.ganni.com/en/help-and-information/returns.html','GANNI returns policy')} · ${L('https://repeat.ganni.com/refund-policy/','GANNI Repeat')} · ${L('https://fi.trustpilot.com/review/ganni.com','Trustpilot')} · ${L('https://ww.fashionnetwork.com/news/Ganni-ceo-exits-interim-chief-steps-in,1828023.html','FashionNetwork (70+ stores)')}`},
+{id:'wise',brand:'Wise',sector:'Fintech · Cross-border money',color:'#9fe870',date:'Nov 2026',lens:'Two days running my own move to Europe through Wise and Expatica',focus:'Owning the move-abroad moment',
+intro:"I'm an Indian product manager about to relocate to Europe, which makes me exactly the customer Wise is built for. For two days I went through my own move using Wise and Expatica. Below are three growth opportunities I found, each with a test that costs very little.",
+sections:[{h:'Three growth opportunities',ops:[
+{t:'Turn Expatica readers into Wise accounts before they arrive',s:`Wise ${L('https://newsroom.wise.com/en-UKI/267271-wise-acquires-expatica-as-it-deepens-support-for-people-living-internationally/','bought Expatica in June 2026')} and calls expats one of its most important customer groups.`,p:'A move planner on Expatica that ends with opening your Wise account and getting your card before you land. That way the first salary goes straight into Wise.',x:'add the planner to the top 10 relocation guides.',m:'accounts opened per 1,000 readers, and the share that receive a first salary.'},
+{t:"Wise as part of employers' relocation packages",s:`Wise is ${L('https://builtin.com/job/partnerships-sales-manager/8976057','hiring a partnerships lead for relocation firms')}, and it already powers payroll for ${L('https://ffnews.com/newsarticle/multiplier-integrates-wise-platform-to-enable-faster-client-payouts/','Multiplier')} and Deel.`,p:'Employers that sponsor visas give new hires a Wise account and card as part of their relocation package. Wise gets customers whose salaries already arrive in their accounts, at close to zero acquisition cost.',x:"pilot with one global employment platform's relocation customers.",m:'new accounts with a salary arriving in the first 60 days.'},
+{t:'Make money sent home to India a monthly habit',s:`Wise can send up to ${L('https://www.winvesta.in/blog/businesses/wise-india-review-2026-features-fees-limitations-verdict','₹25 lakh per transfer')} into India and pays to ${L('https://wise.com/in/blog/wise-vs-revolut','UPI IDs and NRE/NRO accounts')}. India received ${L('https://www.idfcfirst.bank.in/finfirst-blogs/nri/nri-remittance-trends-future-india','USD 135 billion in remittances in FY25')}.`,p:"After someone's second transfer to India, suggest a scheduled monthly family-support transfer. That locks in a recurring flow that would otherwise go through banks' NRI products.",x:'show the suggestion after the second transfer to India.',m:'transfers per user per month, and retention at 90 days.'}]}]},
+{id:'bolt',brand:'Bolt',sector:'Mobility · Subscriptions',color:'#34d186',date:'Nov 2026',lens:'Sign-up flow, Bolt Plus market pages and app-store reviews',focus:'Bolt Plus retention and cross-service growth',
+intro:"I spent two days studying Bolt Plus as an outsider: the sign-up flow, the Bolt Plus pages for each market, and app-store reviews. Below are three revenue opportunities I'd want to own, each with a test that costs very little.",
+sections:[{h:'Three growth opportunities',ops:[
+{t:'Smooth out the month-7 price jump',s:`In Kenya, ${L('https://techtrendske.co.ke/2026/10/15/bolt-launches-sh280-subscription-with-ride-cashback/','Bolt Plus launched')} at Ksh119/month for six months. After that it goes to Ksh280/month (Ksh899/year). That 2.35× jump at month 7 is where intro members are most likely to cancel.`,p:'The annual plan works out to about Ksh75/month, which is cheaper than even the intro price. Offering it in month 5 locks in a year of retention and brings the cash in up front.',x:'half of the intro cohort gets the annual offer in month 5.',m:'retention at month 7, and cash collected per member.'},
+{t:'One membership across every Bolt service',s:`Kenya's Bolt Plus covers rides and food. Bolt also runs scooters, car-sharing and grocery delivery, and is ${L('https://jobs.spacecapital.com/companies/bolt-2/jobs/76677510-senior-product-designer-rider-incentives','hiring to make Plus a growth driver')}.`,p:'Members who use more than one Bolt service come back more often and are cheaper to keep. A perk in each service gives every member a reason to try the next one.',x:'scooter minutes as a Plus perk in one city.',m:'services used per member, and conversion to paid.'},
+{t:"Make Bolt Money the driver's financial home",s:`${L('https://thepaypers.com/payments/news/bolt-builds-bolt-money-financial-offering-for-drivers-with-airwallex','Bolt Money')} lets drivers use their earnings before payout. In Ghana, ${L('https://www.myjoyonline.com/bolt-partners-with-fido-credit-to-offer-loans-to-drivers-in-ghana/','more than 2,400 drivers took loans')} through a third-party partner.`,p:"Bring credit, insurance and fuel or charging spend into Bolt Money. That's transaction and lending revenue, and drivers who stay on Bolt.",x:'fuel or charging cashback paid through Bolt Money in one market.',m:'spend per active driver, and driver retention at 30 and 90 days.'}]}]},
+{id:'miro',brand:'Miro',sector:'B2B SaaS · Pricing & expansion',color:'#ffd02f',date:'Nov 2026',lens:'A real two-day discovery sprint in Miro, from research to PRD',focus:'Expansion revenue from AI credits, templates and seats',
+intro:'I ran a real discovery sprint in Miro for two days, from research synthesis through prioritisation to a PRD. Below are three monetisation opportunities that came up along the way, each with a test that costs very little.',
+sections:[{h:'Three expansion-revenue opportunities',ops:[
+{t:'Make AI credit top-ups self-serve',s:`Plans include ${L('https://www.withorb.com/pricing-atlas/miro','fixed AI credits')} (25 per member per month on Starter, 50 on Business). An add-on for more exists, but ${L('https://usagepricing.com/blueprint/miro',"its price isn't published")}.`,p:'Teams that run out of credits mid-sprint either stop using AI or get stuck. Showing a top-up with its price at that moment turns stalled usage into revenue.',x:'show the top-up price at the limit to one cohort.',m:'top-up revenue per workspace, and how many keep using AI.'},
+{t:'Turn Reforge frameworks into team templates',s:`The ${L('https://www.businesswire.com/news/home/20260324088664/ja','Reforge acquisition')} brings AI-powered feedback and research tools and a large practitioner community.`,p:'Reforge frameworks become Miro templates that work best with a whole team, so each learner brings their PM, design and engineering colleagues in as paid seats.',x:'offer one Reforge framework as a Miro template.',m:'share of boards that lead to a team sign-up.'},
+{t:'Turn frequent visitors into paid seats',s:`The Business plan's list price ${L('https://pricingsaas.com/companies/miro/diffs/2026Q1','rose 25% in Q1 2026')}, and a ${L('https://usagepricing.com/blueprint/miro','community thread about collaborator billing')} asks for refunds.`,p:'A clear guest policy, plus an invite-to-seat flow at a stated price. That cuts refunds and turns the people who view boards most often into paying seats.',x:'offer a seat to visitors who view 5+ boards.',m:'visitor-to-seat conversion and refund rate.'}]}]}
+];
+
+const B=[
+{k:'Darwinian evolution · document AI',t:'Darwinian Document Extractor',d:'A self-evolving extraction pipeline. When document layouts drift and accuracy drops, an agent reads the failure logs, writes a Python patch, and keeps it only if a fitness score (accuracy, latency, failure rate) improves. Otherwise it reverts and logs the dead end.',b:['Evals against synthetic ground truth','Local-first PII redaction before any API call','Auto-commit or auto-revert on fitness'],u:'https://github.com/Srishti331/darwinian-doc-extractor-Public-'},
+{k:'Decoupled agentic pipeline',t:'Agentic Doc Extractor',d:'Parses invoices, resumes and contracts by letting single-purpose Python tools do extraction and handing the LLM only clean JSON for matching and validation. Fewer tokens, no hallucinated fields.',b:['Directives, orchestration and execution kept separate','Same tools reused across use cases','Fallbacks when APIs or scripts fail'],u:'https://github.com/Srishti331/Agentic-Doc-Extractor'},
+{k:'Fintech · equity screening',t:'Agentic NSE Screener',d:'Scrapes live NSE data, computes RSI, ROE, breakouts and stop-loss bands in deterministic code, then has the LLM write a daily report on the top three setups. The maths never goes through the model.',b:['Risk profiles: moderate, aggressive','Top-3 daily setups via daily_report.py','Math layer isolated from prompts'],u:'https://github.com/Srishti331/Agentic-NSE-Screener'},
+{k:'Marketplace product · pay per result',t:'HR Recruiter Apify Actors',d:'Three Apify Store actors on one shared resume engine, priced per result: a resume parser (PDF/DOCX to JSON), a JD-to-resume match scorer (0–100 with matched and missing skills), and a resume anonymiser for blind screening.',b:['Bring-your-own LLM key or bundled','Tested on 2-column, DOCX and non-English-name fixtures','Pricing from $0.002 per resume'],u:'https://github.com/Srishti331/Apify-Actors'}
+];
+
+const J=[
+['Independent','Since mid-2025','Building AI experiments: agentic pipelines, Apify actors, and PM prototypes like SidelineReel.'],
+['Rizzle','Product','Built D2C and marketplace products; led cross-functional teams. The company later closed for lack of runway.'],
+['Cogoport','Product','Payments, bank integrations and compliance for a logistics platform.'],
+['Eureka Forbes','Product','Led customer segmentation and upsell that grew service revenue 10×. Ran API integrations, mapped pickup pincodes to stores and plants to cut reverse-logistics cost, and negotiated an Axis Bank partnership.'],
+['P&G','Sales leadership','Ran go-to-market across 100+ districts that grew retail reach 25%, and built a seller incentive engine.'],
+['Samsung Research','Software engineer','Started my career as an SDE on the security kernel.']
+];
+
+const tabs=document.getElementById('tabs'),reader=document.getElementById('reader');
+tabs.innerHTML=T.map(t=>`<button class="tab" role="tab" id="tab-${t.id}" data-id="${t.id}" aria-selected="false">${t.brand}</button>`).join('');
+const op=o=>`<div class="op"><h4>${o.t}</h4>${o.s?`<p><span class="tag">What I saw</span>${o.s}</p><p><span class="tag">Opportunity</span>${o.p}</p>`:`<p>${o.p}</p>`}${o.f?`<p><b>Fix:</b> ${o.f}</p>`:''}${o.x?`<p><b>Test:</b> ${o.x}</p>`:''}${o.m?`<p><b>Metric:</b> ${o.m}</p>`:''}</div>`;
+function show(id,scroll){
+  const t=T.find(x=>x.id===id)||T[0];
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.id===t.id);
+  reader.setAttribute('aria-labelledby','tab-'+t.id);
+  reader.innerHTML=`<aside class="meta"><div class="brand">${t.brand}</div><div class="sector">${t.sector}</div><dl><dt>Focus</dt><dd>${t.focus}</dd><dt>How I studied it</dt><dd>${t.lens}</dd><dt>Written</dt><dd>${t.date}</dd><dt>Ideas</dt><dd>${t.sections.reduce((n,s)=>n+s.ops.length,0)}, each with a test and a metric</dd></dl></aside>
+  <div class="body"><p class="intro">${t.intro}</p>${t.sections.map(s=>`<h3>${s.h}</h3>${s.ops.map(op).join('')}`).join('')}
+  ${t.table?`<h3>How I'd test it in 30 days</h3><table class="stack"><thead><tr><th>Idea</th><th>Cheap test</th><th>What success looks like</th></tr></thead><tbody>${t.table.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+  ${t.src?`<p class="src">Sources: ${t.src}</p>`:''}</div>`;
+  if(scroll)document.getElementById('teardowns').scrollIntoView();
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){history.replaceState(null,'','#'+b.dataset.id);show(b.dataset.id)}});
+tabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...tabs.children],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click()});
+const fromHash=s=>{const h=location.hash.slice(1);if(T.some(t=>t.id===h))show(h,s);};
+show(T[0].id);fromHash(true);
+addEventListener('hashchange',()=>fromHash(true));
+
+document.getElementById('grid').innerHTML=`<div class="build feature"><div><div class="k">PM prototype · live demo</div><h3 style="font-size:32px;margin:6px 0 10px">SidelineReel: confident roster tagging</h3><p>Built for a PM assessment. A youth-sports app was sending the wrong kid's highlights to families when jersey numbers looked alike (4 vs 14, 12 vs 21). The 92% reel share rate hid it: it only counted reels that were opened. Measured across every reel generated, it was about 64%.</p><p>My fix is a confidence gate with a human in the loop, built as a working prototype with live threshold sliders.</p><div class="links"><a href="https://srishti331.github.io/SidelineReel/">Open the live demo</a><a href="https://github.com/Srishti331/SidelineReel">Code</a></div></div>
+<div class="steps"><div><b>Hold</b>Clips below 85% confidence, or with a look-alike number below 97%, stay out of personal reels.</div><div><b>Confirm</b>The coach sees why each clip was held and assigns it in one tap.</div><div><b>Send</b>Unreviewed clips are never guessed; the coach is warned before sending.</div><div><b>Catch</b>Parents tap "Not my kid" to send a clip back for re-tagging.</div></div></div>`+
+B.map(b=>`<div class="build"><div class="k">${b.k}</div><h3>${b.t}</h3><p style="margin:0">${b.d}</p><ul>${b.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="links"><a href="${b.u}">View on GitHub</a></div></div>`).join('');
+
+document.getElementById('tl').innerHTML=J.map(j=>`<li><div><div class="co">${j[0]}</div><div class="muted" style="font-size:14px">${j[1]}</div></div><p>${j[2]}</p></li>`).join('');
+
+/* hero tear sheets */
+const svg=document.getElementById('sheets');
+const torn=(w,seed)=>{let d=`M0 14`,x=0,r=seed;while(x<w){r=(r*9301+49297)%233280;x=Math.min(w,x+10+r/233280*12);d+=` L${x.toFixed(1)} ${(4+((r>>3)%13)).toFixed(1)}`}return d+` L${w} 300 L0 300 Z`};
+const pos=[[40,90,-9],[160,60,-3],[280,70,4],[390,105,10]];
+svg.innerHTML=`<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#050a4a" flood-opacity=".45"/></filter></defs>
+<ellipse cx="290" cy="430" rx="250" ry="18" fill="#0a1690" opacity=".55"/>`+
+T.map((t,i)=>{const [x,y,a]=pos[i];const idea=t.sections[0].ops[0].t;const words=idea.split(' ');let lines=[''];for(const w of words){if((lines.at(-1)+' '+w).length>17)lines.push(w);else lines[lines.length-1]=(lines.at(-1)+' '+w).trim()}lines=lines.slice(0,4);
+return `<g transform="translate(${x} ${y}) rotate(${a} 75 150)"><g class="sheet" tabindex="0" role="link" aria-label="Open the ${t.brand} teardown" data-id="${t.id}" filter="url(#sh)">
+<path d="${torn(150,i*97+13)}" fill="#fffdfa"/>
+<rect x="0" y="250" width="150" height="50" fill="${t.color}"/>
+<text x="14" y="62" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#12131c">${t.brand}</text>
+<text x="14" y="84" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#5a5d70">${t.sector.split(' · ')[0]}</text>
+<line x1="14" y1="98" x2="136" y2="98" stroke="#12131c" stroke-width="1.2"/>
+${lines.map((l,k)=>`<text x="14" y="${122+k*17}" font-family="Inter Tight, sans-serif" font-size="12.5" font-weight="600" fill="#12131c">${l}</text>`).join('')}
+${[0,1,2].map(k=>`<rect x="14" y="${200+k*13}" width="${[118,96,110,70][k]}" height="5" rx="2.5" fill="#dfe0e8"/>`).join('')}
+<text x="14" y="281" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="700" fill="#12131c">Read teardown →</text></g></g>`}).join('');
+const go=id=>{history.replaceState(null,'','#'+id);show(id,true);document.getElementById('tab-'+id).focus({preventScroll:true})};
+svg.addEventListener('click',e=>{const g=e.target.closest('.sheet');if(g)go(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.sheet');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.id)}});
+}
+</script>
+</body>
+</html>
